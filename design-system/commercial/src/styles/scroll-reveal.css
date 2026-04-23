@@ -1,0 +1,66 @@
+/* Scroll-driven section reveals — use data-scroll-reveal on blocks below the fold.
+ * Optional data-scroll-reveal-stagger on a parent: animates direct children with staggered delay. */
+
+[data-scroll-reveal]:not([data-scroll-reveal-stagger]) {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-scroll-reveal].scroll-reveal--visible:not([data-scroll-reveal-stagger]) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-scroll-reveal][data-scroll-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-scroll-reveal][data-scroll-reveal-stagger].scroll-reveal--visible > *:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+[data-scroll-reveal][data-scroll-reveal-stagger].scroll-reveal--visible > *:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+[data-scroll-reveal][data-scroll-reveal-stagger].scroll-reveal--visible > *:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.18s;
+}
+[data-scroll-reveal][data-scroll-reveal-stagger].scroll-reveal--visible > *:nth-child(4) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.26s;
+}
+[data-scroll-reveal][data-scroll-reveal-stagger].scroll-reveal--visible > *:nth-child(5) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.34s;
+}
+[data-scroll-reveal][data-scroll-reveal-stagger].scroll-reveal--visible > *:nth-child(6) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.42s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-scroll-reveal][data-scroll-reveal-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
